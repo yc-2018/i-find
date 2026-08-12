@@ -124,7 +124,7 @@ object DefaultTargets {
       name = "天猫",
       packageName = "com.tmall.wireless",
       primaryTemplate = "tmall://page.tm/search?q={keyword}",
-      sortOrder = 20
+      sortOrder = 19
     ),
     builtinTarget(
       id = "xianyu",
@@ -140,7 +140,7 @@ object DefaultTargets {
       name = "大众点评",
       packageName = "com.dianping.v1",
       primaryTemplate = "dianping://shoplist?keyword={keyword}",
-      sortOrder = 22
+      sortOrder = 21
     ),
     builtinTarget(
       id = "netease_music",
@@ -170,70 +170,70 @@ object DefaultTargets {
       name = "小宇宙",
       packageName = "app.podcast.cosmos",
       primaryTemplate = "cosmos://page.cos/search?keyword={keyword}",
-      sortOrder = 19
+      sortOrder = 31
     ),
     installedAppTarget(
       id = "instagram",
       name = "Instagram",
       packageName = "com.instagram.android",
       primaryTemplate = "instagram://tag?name={keyword}",
-      sortOrder = 24
+      sortOrder = 23
     ),
     installedAppTarget(
       id = "spotify",
       name = "Spotify",
       packageName = "com.spotify.music",
       primaryTemplate = "spotify://search:{keyword}",
-      sortOrder = 27
+      sortOrder = 26
     ),
     installedAppTarget(
       id = "twitter",
       name = "X",
       packageName = "com.twitter.android",
       primaryTemplate = "x://search?query={keyword}&src=typed_query",
-      sortOrder = 25
+      sortOrder = 24
     ),
     installedAppTarget(
       id = "meituanwaimai",
       name = "美团外卖",
       packageName = "com.sankuai.meituan.takeoutnew",
       primaryTemplate = "meituanwaimai://waimai.meituan.com/search?query={keyword}",
-      sortOrder = 21
+      sortOrder = 20
     ),
     installedAppTarget(
       id = "weibointernational",
       name = "微博国际版",
       packageName = "com.weico.international",
       primaryTemplate = "weibointernational://searchall?q={keyword}",
-      sortOrder = 18
+      sortOrder = 30
     ),
     installedAppTarget(
       id = "amazon",
       name = "亚马逊",
       packageName = "com.amazon.mShop.android.shopping",
       primaryTemplate = "com.amazon.mobile.shopping.web://amazon.com/s?k={keyword}",
-      sortOrder = 28
+      sortOrder = 27
     ),
     installedAppTarget(
       id = "via_browser",
       name = "Via 浏览器",
       packageName = "mark.via",
       primaryTemplate = "via://search?q={keyword}",
-      sortOrder = 23
+      sortOrder = 22
     ),
     installedAppTarget(
       id = "bing",
       name = "Bing",
       packageName = "com.microsoft.bing",
       primaryTemplate = "sapphire://search?query={keyword}",
-      sortOrder = 30
+      sortOrder = 29
     ),
     installedAppTarget(
       id = "google",
       name = "Google",
       packageName = "com.google.android.googlequicksearchbox",
       primaryTemplate = "https://www.google.com/search?q={keyword}",
-      sortOrder = 29
+      sortOrder = 28
     ),
     builtinTarget(
       id = "amap",
@@ -258,14 +258,14 @@ object DefaultTargets {
       packageName = "com.google.android.youtube",
       primaryTemplate = "youtube_media_search://{keyword}",
       fallbackTemplate = "youtube://results?search_query={keyword}",
-      sortOrder = 26
+      sortOrder = 25
     ),
     installedAppTarget(
       id = "fanqie_novel",
       name = "番茄小说",
       packageName = "com.dragon.read",
       primaryTemplate = "dragon1967://search?directQueryWord={keyword}",
-      sortOrder = 31
+      sortOrder = 18
     )
   ).sortedBy { it.sortOrder }
 

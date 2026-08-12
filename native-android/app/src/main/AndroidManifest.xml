@@ -38,6 +38,11 @@
             android:exported="false"
             android:screenOrientation="portrait" />
         <activity
+            android:name=".ui.ShortcutEditorActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ui.TargetEditorActivity"
             android:exported="false"
             android:screenOrientation="portrait"

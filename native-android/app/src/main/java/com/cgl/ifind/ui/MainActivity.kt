@@ -79,6 +79,9 @@ class MainActivity : AppCompatActivity() {
     binding.settingsButton.setOnClickListener {
       startActivity(Intent(this, SettingsActivity::class.java))
     }
+    binding.shortcutButton.setOnClickListener {
+      startActivity(Intent(this, ShortcutEditorActivity::class.java))
+    }
 
     window.setSoftInputMode(
       WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or

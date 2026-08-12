@@ -92,6 +92,20 @@
     </LinearLayout>
 
     <ImageButton
+        android:id="@+id/shortcutButton"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="88dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_circle_accent"
+        android:contentDescription="@string/create_shortcut"
+        android:elevation="8dp"
+        android:padding="17dp"
+        android:src="@drawable/ic_shortcut_add"
+        app:tint="@color/surface" />
+
+    <ImageButton
         android:id="@+id/settingsButton"
         android:layout_width="60dp"
         android:layout_height="60dp"
