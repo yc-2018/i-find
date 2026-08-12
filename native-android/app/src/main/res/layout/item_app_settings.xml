@@ -48,6 +48,98 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/launcher_icon"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/launcher_icon_summary"
+            android:textColor="@color/subtle_text"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:weightSum="5">
+
+            <ImageButton
+                android:id="@+id/launcherIconDefault"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_icon_choice"
+                android:contentDescription="@string/launcher_icon_default"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/app_logo" />
+
+            <ImageButton
+                android:id="@+id/launcherIconAlternate1"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_icon_choice"
+                android:contentDescription="@string/launcher_icon_alternate_1"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/launcher_icon_alt_1" />
+
+            <ImageButton
+                android:id="@+id/launcherIconAlternate2"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_icon_choice"
+                android:contentDescription="@string/launcher_icon_alternate_2"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/launcher_icon_alt_2" />
+
+            <ImageButton
+                android:id="@+id/launcherIconAlternate3"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_icon_choice"
+                android:contentDescription="@string/launcher_icon_alternate_3"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/launcher_icon_alt_3" />
+
+            <ImageButton
+                android:id="@+id/launcherIconAlternate4"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_icon_choice"
+                android:contentDescription="@string/launcher_icon_alternate_4"
+                android:padding="4dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/launcher_icon_alt_4" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="16dp">

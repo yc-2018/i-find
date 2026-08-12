@@ -15,6 +15,7 @@ import com.cgl.ifind.databinding.ItemSettingsFooterBinding
 import com.cgl.ifind.databinding.ItemSettingsHeaderBinding
 import com.cgl.ifind.databinding.ItemSettingsTargetBinding
 import com.cgl.ifind.util.IconLoader
+import com.cgl.ifind.util.LauncherIcon
 
 enum class SettingsPage {
   TARGETS,
@@ -25,6 +26,7 @@ data class SettingsHeaderState(
   val historyEnabled: Boolean = true,
   val targetLabelsVisible: Boolean = true,
   val homeColumnCount: Int = AppStore.HOME_COLUMN_COUNT_DEFAULT,
+  val launcherIcon: LauncherIcon = LauncherIcon.DEFAULT,
   val autoDefrostEnabled: Boolean = false,
   val canAutoDefrost: Boolean = false,
   val statusLabel: String = "",
@@ -41,6 +43,7 @@ interface SettingsAdapterListener {
   fun onHistoryChanged(enabled: Boolean)
   fun onTargetLabelsChanged(visible: Boolean)
   fun onHomeColumnCountChanged(columnCount: Int)
+  fun onLauncherIconChanged(icon: LauncherIcon)
   fun onAutoDefrostChanged(enabled: Boolean)
   fun onShizukuAction()
   fun onRefreshStatus()
@@ -201,6 +204,20 @@ class SettingsAdapter(
             AppStore.HOME_COLUMN_COUNT_DEFAULT
           }
         )
+      }
+
+      val launcherIconViews = listOf(
+        binding.launcherIconDefault,
+        binding.launcherIconAlternate1,
+        binding.launcherIconAlternate2,
+        binding.launcherIconAlternate3,
+        binding.launcherIconAlternate4
+      )
+      LauncherIcon.entries.forEachIndexed { index, icon ->
+        launcherIconViews[index].isSelected = icon == state.launcherIcon
+        launcherIconViews[index].setOnClickListener {
+          listener.onLauncherIconChanged(icon)
+        }
       }
 
       binding.autoDefrostSwitch.setOnCheckedChangeListener(null)

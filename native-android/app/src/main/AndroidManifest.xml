@@ -54,12 +54,77 @@
             android:name=".ui.MainActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity-alias
+            android:name="com.cgl.ifind.LauncherDefault"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@drawable/app_logo"
+            android:label="@string/app_name"
+            android:roundIcon="@drawable/app_logo"
+            android:targetActivity=".ui.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.cgl.ifind.LauncherAlternate1"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/launcher_icon_alt_1"
+            android:label="@string/app_name"
+            android:roundIcon="@drawable/launcher_icon_alt_1"
+            android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.cgl.ifind.LauncherAlternate2"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/launcher_icon_alt_2"
+            android:label="@string/app_name"
+            android:roundIcon="@drawable/launcher_icon_alt_2"
+            android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.cgl.ifind.LauncherAlternate3"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/launcher_icon_alt_3"
+            android:label="@string/app_name"
+            android:roundIcon="@drawable/launcher_icon_alt_3"
+            android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.cgl.ifind.LauncherAlternate4"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@drawable/launcher_icon_alt_4"
+            android:label="@string/app_name"
+            android:roundIcon="@drawable/launcher_icon_alt_4"
+            android:targetActivity=".ui.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 
 </manifest>

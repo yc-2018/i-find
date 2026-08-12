@@ -259,6 +259,13 @@ object DefaultTargets {
       primaryTemplate = "youtube_media_search://{keyword}",
       fallbackTemplate = "youtube://results?search_query={keyword}",
       sortOrder = 26
+    ),
+    installedAppTarget(
+      id = "fanqie_novel",
+      name = "番茄小说",
+      packageName = "com.dragon.read",
+      primaryTemplate = "dragon1967://search?directQueryWord={keyword}",
+      sortOrder = 31
     )
   ).sortedBy { it.sortOrder }
 

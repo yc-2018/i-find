@@ -18,6 +18,8 @@ import com.cgl.ifind.databinding.ActivitySettingsBinding
 import com.cgl.ifind.shizuku.ShizukuBridge
 import com.cgl.ifind.shizuku.ShizukuState
 import com.cgl.ifind.shizuku.ShizukuStatus
+import com.cgl.ifind.util.LauncherIcon
+import com.cgl.ifind.util.LauncherIconManager
 
 class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
   private lateinit var binding: ActivitySettingsBinding
@@ -25,6 +27,7 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
   private lateinit var settingsAdapter: SettingsAdapter
   private lateinit var itemTouchHelper: ItemTouchHelper
   private lateinit var shizukuBridge: ShizukuBridge
+  private lateinit var launcherIconManager: LauncherIconManager
   private var currentStatus: ShizukuStatus? = null
   private var currentPage = SettingsPage.TARGETS
   private var dragChanged = false
@@ -43,6 +46,7 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
 
     store = AppStore(applicationContext)
     shizukuBridge = ShizukuBridge(applicationContext)
+    launcherIconManager = LauncherIconManager(applicationContext)
     settingsAdapter = SettingsAdapter(this)
     binding.settingsList.apply {
       layoutManager = LinearLayoutManager(this@SettingsActivity)
@@ -123,6 +127,13 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
   override fun onHomeColumnCountChanged(columnCount: Int) {
     store.setHomeColumnCount(columnCount)
     updateHeader(currentStatus)
+  }
+
+  override fun onLauncherIconChanged(icon: LauncherIcon) {
+    if (launcherIconManager.getCurrent() == icon) return
+    launcherIconManager.select(icon)
+    updateHeader(currentStatus)
+    Toast.makeText(this, R.string.launcher_icon_changed, Toast.LENGTH_SHORT).show()
   }
 
   override fun onAutoDefrostChanged(enabled: Boolean) {
@@ -267,6 +278,7 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
         historyEnabled = store.isHistoryRecordingEnabled(),
         targetLabelsVisible = store.areTargetLabelsVisible(),
         homeColumnCount = store.getHomeColumnCount(),
+        launcherIcon = launcherIconManager.getCurrent(),
         autoDefrostEnabled = store.isAutoDefrostEnabled(),
         canAutoDefrost = state == ShizukuState.READY,
         statusLabel = statusLabel,

@@ -235,6 +235,16 @@ class AppStore(private val context: Context) {
       targets = reorderDefaultTargets(targets, defaults)
     }
 
+    if (savedVersion < DEFAULT_TARGETS_FANQIE_VERSION) {
+      val fanqieTarget = defaults.first { it.id == DEFAULT_FANQIE_ID }
+      if (targets.none { it.id == DEFAULT_FANQIE_ID }) {
+        targets += fanqieTarget.copy(
+          hidden = true,
+          sortOrder = targets.size
+        )
+      }
+    }
+
     saveTargets(targets)
     preferences.edit().putInt(KEY_DEFAULT_TARGETS_VERSION, DEFAULT_TARGETS_VERSION).apply()
   }
@@ -299,8 +309,10 @@ class AppStore(private val context: Context) {
     private const val DEFAULT_TARGETS_ADDED_VERSION = 1
     private const val DEFAULT_TARGETS_ORDER_VERSION = 2
     private const val DEFAULT_TARGETS_BUILTIN_ICONS_VERSION = 3
-    private const val DEFAULT_TARGETS_VERSION = DEFAULT_TARGETS_BUILTIN_ICONS_VERSION
+    private const val DEFAULT_TARGETS_FANQIE_VERSION = 4
+    private const val DEFAULT_TARGETS_VERSION = DEFAULT_TARGETS_FANQIE_VERSION
     private const val DEFAULT_VISIBLE_XIANYU_ID = "xianyu"
+    private const val DEFAULT_FANQIE_ID = "fanqie_novel"
     private val NEW_BUILTIN_ICON_TARGET_IDS = setOf("amap", "zhihu", "netease_music")
     private const val MAX_HISTORY_ITEMS = 500
   }
