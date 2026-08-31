@@ -13,6 +13,12 @@
 - 可选用 Shizuku 自动恢复被禁用、暂停或冻结的应用
 - 搜索项、设置和历史记录均保存在设备本地
 
+|  |  |
+| ---- | ---- |
+| ![](https://img11.360buyimg.com/jdcms/s666x666_jfs/t1/498146/2/6429/43538/6a7d2001F4c45bbc2/06d72554fffedb6f.webp) | ![](https://img11.360buyimg.com/jdcms/s666x666_jfs/t1/485322/6/13300/457122/6a73724cF8e125867/06d7500ab67a9db2.webp) |
+| ![](https://img11.360buyimg.com/jdcms/s666x666_jfs/t1/494011/4/8378/147100/6a737264Ffdaceb39/06d7608cec35485b.webp) | ![](https://img11.360buyimg.com/jdcms/s666x666_jfs/t1/486951/11/10380/181068/6a737273F491bb414/06d7608cecc4a70c.webp) |
+
+
 ## 项目结构
 
 - `native-android/`：Kotlin 原生 Android 项目，使用 XML Views 和 ViewBinding
@@ -288,3 +294,8 @@ fork 不会继承原仓库的 Secrets。其他维护者如果需要自动发布�
 ## 数据来源与致谢
 
 部分应用搜索链接参考了 [pawaovo/moment-app-configs](https://github.com/pawaovo/moment-app-configs) 项目提供的 [app_schemes.json](https://github.com/pawaovo/moment-app-configs/blob/main/app_schemes.json)，感谢原项目作者整理和公开这些配置。
+
+## 友情链接
+
+- [linux.do](https://linux.do)
+
