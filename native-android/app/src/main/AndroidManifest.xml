@@ -17,6 +17,7 @@
     </queries>
 
     <application
+        android:name=".IFindApplication"
         android:allowBackup="true"
         android:icon="@drawable/app_logo"
         android:label="@string/app_name"
@@ -24,6 +25,8 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.IFind">
+
+        <meta-data android:name="force_dark_google" android:value="true" />
 
         <provider
             android:name="rikka.shizuku.ShizukuProvider"

@@ -10,6 +10,7 @@ import com.cgl.ifind.BuildConfig
 import com.cgl.ifind.R
 import com.cgl.ifind.data.AppStore
 import com.cgl.ifind.data.SearchTarget
+import com.cgl.ifind.data.ThemeMode
 import com.cgl.ifind.databinding.ItemAppSettingsBinding
 import com.cgl.ifind.databinding.ItemSettingsFooterBinding
 import com.cgl.ifind.databinding.ItemSettingsHeaderBinding
@@ -23,6 +24,7 @@ enum class SettingsPage {
 }
 
 data class SettingsHeaderState(
+  val themeMode: ThemeMode = ThemeMode.SYSTEM,
   val historyEnabled: Boolean = true,
   val targetLabelsVisible: Boolean = true,
   val homeColumnCount: Int = AppStore.HOME_COLUMN_COUNT_DEFAULT,
@@ -40,6 +42,7 @@ data class SettingsHeaderState(
 interface SettingsAdapterListener {
   fun onAdd()
   fun onRestore()
+  fun onThemeModeRequested()
   fun onHistoryChanged(enabled: Boolean)
   fun onTargetLabelsChanged(visible: Boolean)
   fun onHomeColumnCountChanged(columnCount: Int)
@@ -173,6 +176,8 @@ class SettingsAdapter(
     private val binding: ItemAppSettingsBinding
   ) : RecyclerView.ViewHolder(binding.root) {
     fun bind(state: SettingsHeaderState) {
+      binding.themeModeButton.setText(state.themeMode.labelResId)
+      binding.themeModeButton.setOnClickListener { listener.onThemeModeRequested() }
       binding.refreshStatusButton.setOnClickListener { listener.onRefreshStatus() }
       binding.shizukuActionButton.setOnClickListener { listener.onShizukuAction() }
       binding.checkUpdatesButton.setOnClickListener { listener.onCheckUpdates() }
