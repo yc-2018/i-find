@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.cgl.ifind.R
 import com.cgl.ifind.data.AppStore
 import com.cgl.ifind.data.SearchTarget
+import com.cgl.ifind.data.ThemeMode
 import com.cgl.ifind.databinding.ActivitySettingsBinding
 import com.cgl.ifind.shizuku.ShizukuBridge
 import com.cgl.ifind.shizuku.ShizukuState
@@ -47,7 +48,13 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
     store = AppStore(applicationContext)
     shizukuBridge = ShizukuBridge(applicationContext)
     launcherIconManager = LauncherIconManager(applicationContext)
+    currentPage = if (savedInstanceState?.getString(STATE_CURRENT_PAGE) == SettingsPage.APP_SETTINGS.name) {
+      SettingsPage.APP_SETTINGS
+    } else {
+      SettingsPage.TARGETS
+    }
     settingsAdapter = SettingsAdapter(this)
+    settingsAdapter.showPage(currentPage)
     binding.settingsList.apply {
       layoutManager = LinearLayoutManager(this@SettingsActivity)
       adapter = settingsAdapter
@@ -63,6 +70,11 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
     updatePageTabs()
     reloadTargets()
     updateHeader(currentStatus)
+  }
+
+  override fun onSaveInstanceState(outState: Bundle) {
+    outState.putString(STATE_CURRENT_PAGE, currentPage.name)
+    super.onSaveInstanceState(outState)
   }
 
   override fun onStart() {
@@ -111,6 +123,24 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
         reloadTargets()
         Toast.makeText(this, R.string.defaults_restored, Toast.LENGTH_SHORT).show()
       }
+      .show()
+  }
+
+  override fun onThemeModeRequested() {
+    val modes = ThemeMode.entries
+    val labels = modes.map { getString(it.labelResId) }.toTypedArray()
+    AlertDialog.Builder(this)
+      .setTitle(R.string.theme_mode)
+      .setSingleChoiceItems(labels, modes.indexOf(store.getThemeMode())) { dialog, index ->
+        dialog.dismiss()
+        val mode = modes[index]
+        if (mode != store.getThemeMode()) {
+          store.setThemeMode(mode)
+          updateHeader(currentStatus)
+          mode.applyToApp()
+        }
+      }
+      .setNegativeButton(R.string.cancel, null)
       .show()
   }
 
@@ -275,6 +305,7 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
 
     settingsAdapter.updateHeader(
       SettingsHeaderState(
+        themeMode = store.getThemeMode(),
         historyEnabled = store.isHistoryRecordingEnabled(),
         targetLabelsVisible = store.areTargetLabelsVisible(),
         homeColumnCount = store.getHomeColumnCount(),
@@ -368,6 +399,7 @@ class SettingsActivity : AppCompatActivity(), SettingsAdapterListener {
   }
 
   companion object {
+    private const val STATE_CURRENT_PAGE = "current_settings_page"
     private const val GITHUB_RELEASES_URL = "https://github.com/yc-2018/i-find/releases/latest"
   }
 }

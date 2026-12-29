@@ -31,6 +31,11 @@
     <string name="back">返回</string>
     <string name="add_target">新增搜索项</string>
     <string name="restore_defaults">恢复默认</string>
+    <string name="theme_mode">主题模式</string>
+    <string name="theme_mode_summary">选择浅色、深色或跟随系统。</string>
+    <string name="theme_mode_system">跟随系统</string>
+    <string name="theme_mode_light">浅色模式</string>
+    <string name="theme_mode_dark">深色模式</string>
     <string name="record_history">记录搜索历史</string>
     <string name="record_history_summary">关闭后不再新增记录，已有记录会保留。</string>
     <string name="show_target_labels">显示搜索按钮文字</string>

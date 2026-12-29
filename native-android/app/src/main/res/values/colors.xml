@@ -12,6 +12,7 @@
     <color name="muted">#B4A690</color>
     <color name="hidden">#C8B9A4</color>
     <color name="success">#2F7D49</color>
+    <color name="success_soft">#D7ECDF</color>
     <color name="danger">#BE4B49</color>
     <color name="white">#FFFFFF</color>
     <color name="transparent">#00000000</color>

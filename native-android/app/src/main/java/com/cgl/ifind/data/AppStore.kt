@@ -81,6 +81,13 @@ class AppStore(private val context: Context) {
     saveTargets(DefaultTargets.create())
   }
 
+  fun getThemeMode(): ThemeMode =
+    ThemeMode.fromStoredValue(preferences.getString(KEY_THEME_MODE, null))
+
+  fun setThemeMode(mode: ThemeMode) {
+    preferences.edit().putString(KEY_THEME_MODE, mode.storedValue).apply()
+  }
+
   fun isHistoryRecordingEnabled(): Boolean = preferences.getBoolean(KEY_RECORD_HISTORY, true)
 
   fun setHistoryRecordingEnabled(enabled: Boolean) {
@@ -305,6 +312,7 @@ class AppStore(private val context: Context) {
     private const val PREFERENCES_NAME = "ifind_native_preferences"
     private const val KEY_TARGETS = "search_targets_json"
     private const val KEY_HISTORY = "search_history_json"
+    private const val KEY_THEME_MODE = "theme_mode"
     private const val KEY_RECORD_HISTORY = "record_history"
     private const val KEY_SHOW_TARGET_LABELS = "show_target_labels"
     private const val KEY_HOME_COLUMN_COUNT = "home_column_count"

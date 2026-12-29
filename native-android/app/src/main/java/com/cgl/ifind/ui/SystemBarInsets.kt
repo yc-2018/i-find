@@ -1,5 +1,6 @@
 package com.cgl.ifind.ui
 
+import android.content.res.Configuration
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -37,9 +38,11 @@ fun AppCompatActivity.applySystemBarInsets(
     windowInsets
   }
 
+  val lightBars = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK !=
+    Configuration.UI_MODE_NIGHT_YES
   WindowCompat.getInsetsController(window, root).apply {
-    isAppearanceLightStatusBars = true
-    isAppearanceLightNavigationBars = true
+    isAppearanceLightStatusBars = lightBars
+    isAppearanceLightNavigationBars = lightBars
   }
   root.post { ViewCompat.requestApplyInsets(root) }
 }
